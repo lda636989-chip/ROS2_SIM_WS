@@ -20,6 +20,7 @@
 - ✅ 使用 Nav2 Map Server 加载地图
 - ✅ 使用 AMCL 进行机器人定位
 - ✅ 使用 Nav2 进行路径规划、控制、行为恢复和航点导航
+- ✅ 在 Stage 多机器人世界中通过 `CAR_NUMBER` 选择机器人并加载对应的导航参数
 - ✅ 使用 RViz2 显示地图、激光雷达、机器人位姿和导航结果
 
 ## 目录结构
@@ -131,6 +132,37 @@ ros2 launch mycar_navigation2 bringup.launch.py
 
 启动后，在 RViz2 中先使用 **2D Pose Estimate** 设置机器人初始位姿，再使用 **Nav2 Goal** 设置导航目标。
 
+### Stage 多机器人定位与导航
+
+Stage 世界中包含 `robot_0`、`robot_1` 和 `robot_2`。先在一个终端启动仿真：
+
+```bash
+cd ~/ROS2_SIM_WS
+source /opt/ros/<ros-distro>/setup.bash
+source ~/ROS2_SIM_WS/install/setup.bash
+ros2 launch demo_stage_sim sim.launch.py
+```
+
+在另一个终端选择要导航的机器人并启动定位和 Nav2：
+
+```bash
+cd ~/ROS2_SIM_WS
+source /opt/ros/<ros-distro>/setup.bash
+source ~/ROS2_SIM_WS/install/setup.bash
+export CAR_NUMBER=robot_1
+ros2 launch mycar_navigation2 bringup_multi.launch.py
+```
+
+`CAR_NUMBER` 可设为 `robot_0`、`robot_1` 或 `robot_2`。启动文件会使用 `params/<CAR_NUMBER>/` 下对应的 Nav2 配置，并加载该机器人的 AMCL 初始位姿。当前 Stage 世界中的初始位姿为：
+
+| 机器人 | 初始位置 (x, y) | 初始朝向 |
+| --- | --- | --- |
+| `robot_0` | `(-7, -7)` | `45°` |
+| `robot_1` | `(-5, -5)` | `0°` |
+| `robot_2` | `(-6, -6)` | `0°` |
+
+如果修改了 `sim.world` 中机器人的出生位姿，也要同步更新 `mycar_localization/params/robot_<编号>/amcl.yaml` 中的 `initial_pose`。若使用不同的真实初始位置，可在 RViz2 中用 **2D Pose Estimate** 重新设置定位初值。
+
 ## Gazebo Sim 示例
 
 加载 Gazebo 世界和机器人：
@@ -169,9 +201,5 @@ source install/setup.bash
 colcon build --symlink-install
 source install/setup.bash
 ```
-
-## Git 提交说明
-
-`build/`、`install/`、`log/`、编辑器设置和缓存文件已经通过 `.gitignore` 排除，不应上传到 GitHub。提交前请在 VS Code 的“源代码管理”面板确认这些目录没有出现在待提交列表中。
 
 
