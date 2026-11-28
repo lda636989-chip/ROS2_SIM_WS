@@ -50,5 +50,17 @@ floorplan
 #机器人
 include "robot/mycar.inc"
 mycar(
-    pose [-2 -4 0 30]
+  name "robot_0"
+  color "red"
+  pose [-7 -7 0 45]
+)
+mycar(
+  name "robot_1"
+  color "yellow"
+  pose [-5 -5 0 0]
+)
+mycar(
+  name "robot_2"
+  color "blue"
+  pose [-6 -6 0 0]
 )

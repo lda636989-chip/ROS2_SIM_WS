@@ -57,9 +57,9 @@ def generate_launch_description():
          package='nav2_velocity_smoother',
          executable='velocity_smoother',
          name='velocity_smoother',
-         parameters=[
-                {'use_sim_time': LaunchConfiguration('use_sim_time')},
-                 velocity_yaml
+         parameters=[ velocity_yaml,
+                {'use_sim_time': LaunchConfiguration('use_sim_time')}
+                
                     ],
             remappings=[("cmd_vel","cmd_vel_nav"),
                         ("cmd_vel_smoothed","cmd_vel")]
@@ -69,8 +69,9 @@ def generate_launch_description():
         executable='controller_server',
         name='controller_server',
         parameters=[
-            {'use_sim_time': LaunchConfiguration('use_sim_time')},
-            controller_yaml
+            controller_yaml,
+            {'use_sim_time': LaunchConfiguration('use_sim_time')}
+            
         ],
         remappings=[("cmd_vel","cmd_vel_nav")]
     )   
@@ -94,11 +95,11 @@ def generate_launch_description():
             package='nav2_bt_navigator',
             executable='bt_navigator',
             name='bt_navigator',
-            parameters=[
+            parameters=[bt_yaml,
                 {'use_sim_time': LaunchConfiguration('use_sim_time')},
                 {'default_nav_to_pose_bt_xml':os.path.join(current_pkg,'bts','nav2_pose.xml')},
                 {'default_nav_through_poses_bt_xml':os.path.join(current_pkg,'bts','nav2_poses.xml')},
-                bt_yaml
+                
                 ]
         ) 
     life_manage=Node(package="nav2_lifecycle_manager",

@@ -39,3 +39,8 @@
     z_short: 0.05
     scan_topic: scan
     set_initial_pose: true
+    # initial_pose:
+    #   x: -5.0
+    #   y: -5.0
+    #   yaw: 0.0
+

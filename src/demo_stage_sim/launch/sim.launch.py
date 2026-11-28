@@ -30,7 +30,14 @@ def generate_launch_description():
     return LaunchDescription([
         Node(package="stage_ros2",
              executable="stage_ros2",
-             parameters=[{"world_file": os.path.join(get_package_share_directory("demo_stage_sim"),"world/sim.world")}],
-             remappings=[("base_scan","scan")]),
+             parameters=[{
+                 "world_file": os.path.join(
+                     get_package_share_directory("demo_stage_sim"), "world/sim.world"
+                 ),
+                 "one_tf_tree": True
+             }])])
+        
         # Node(package="rviz2",executable="rviz2",arguments=["-d",rviz_path])    
-    ])
+    
+                             
+        #remappings=[("/base_scan","scan")])])
